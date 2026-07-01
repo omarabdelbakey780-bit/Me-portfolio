@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omar Abdelbakey — Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   Tokens
+   ========================================================== */
+:root{
+  --bp-900: #0B2138;   /* base background */
+  --bp-800: #102B45;   /* card / panel */
+  --bp-700: #173a59;   /* hover panel */
+  --line: #2F5067;     /* grid + borders */
+  --line-soft: rgba(143, 184, 211, 0.16);
+  --ink: #E9F0F5;       /* primary text */
+  --ink-dim: #9FB7CB;   /* secondary text */
+  --amber: #FFB300;    /* accent */
+  --amber-dim: #C98E12;
+
+  --font-display: "JetBrains Mono", "Courier New", monospace;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --max-w: 1080px;
+  --pad: clamp(20px, 5vw, 64px);
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+
+body{
+  margin:0;
+  background: var(--bp-900);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+a{ color: inherit; text-decoration: none; }
+ul{ margin:0; padding:0; list-style:none; }
+h1,h2,h3{ margin:0; font-family: var(--font-display); letter-spacing: -0.01em; }
+
+:focus-visible{
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  html{ scroll-behavior: auto; }
+}
+
+/* ==========================================================
+   Blueprint grid backdrop
+   ========================================================== */
+.blueprint-grid{
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.4) 60%, transparent 100%);
+}
+
+/* ==========================================================
+   Nav
+   ========================================================== */
+.nav{
+  position: sticky; top:0; z-index: 50;
+  background: rgba(11,33,56,0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.nav-inner{
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 16px var(--pad);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-mark{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+}
+.nav-mark span{ color: var(--amber); }
+.nav-links{ display: flex; gap: 28px; }
+.nav-links a{
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--ink-dim);
+  transition: color .2s ease;
+}
+.nav-links a:hover{ color: var(--amber); }
+
+.nav-toggle{
+  display:none;
+  width: 32px; height: 24px;
+  flex-direction: column; justify-content: space-between;
+  background: none; border: none; cursor: pointer; padding: 0;
+}
+.nav-toggle span{ display:block; height: 2px; background: var(--ink); border-radius: 1px; }
+
+/* ==========================================================
+   Hero
+   ========================================================== */
+.hero{
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(90px, 14vw, 140px) var(--pad) clamp(60px, 8vw, 90px);
+}
+
+.dim-line{
+  display:flex; align-items:center; gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  color: var(--ink-dim);
+  margin-bottom: 24px;
+}
+.dim-line::before, .dim-line::after{
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.dim-line span:first-child{ order: -1; }
+
+.eyebrow{
+  font-family: var(--font-display);
+  color: var(--amber);
+  font-size: 0.85rem;
+  margin: 0 0 18px;
+}
+
+.hero-title{
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 22px;
+}
+.hero-title-sub{
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  color: var(--ink-dim);
+  margin-top: 14px;
+}
+
+.hero-desc{
+  max-width: 560px;
+  color: var(--ink-dim);
+  font-size: 1.05rem;
+  margin-bottom: 36px;
+}
+
+.hero-actions{ display:flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+.btn{
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  padding: 13px 24px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  transition: transform .15s ease, background .2s ease, border-color .2s ease;
+  display: inline-block;
+}
+.btn-primary{ background: var(--amber); color: #14233A; border-color: var(--amber); font-weight: 700; }
+.btn-primary:hover{ transform: translateY(-2px); background: #ffc233; }
+.btn-ghost{ color: var(--ink); }
+.btn-ghost:hover{ border-color: var(--amber); color: var(--amber); transform: translateY(-2px); }
+
+.hero-specs{
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 36px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 22px;
+}
+.hero-specs div{ display:flex; flex-direction: column; gap: 4px; }
+.spec-label{
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+}
+.spec-value{ font-weight: 600; font-size: 0.95rem; }
+
+/* ==========================================================
+   Sections (shared)
+   ========================================================== */
+.section{
+  position: relative; z-index: 1;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(50px, 8vw, 90px) var(--pad);
+  border-top: 1px solid var(--line-soft);
+}
+.section-head{
+  display: flex; align-items: baseline; gap: 14px;
+  margin-bottom: 40px;
+}
+.section-num{
+  font-family: var(--font-display);
+  color: var(--amber);
+  font-size: 0.9rem;
+}
+.section-head h2{ font-size: clamp(1.5rem, 3vw, 2rem); }
+
+/* ==========================================================
+   About
+   ========================================================== */
+.about-grid{
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 48px;
+}
+.about-text{ color: var(--ink-dim); font-size: 1.05rem; }
+.about-list{ display:flex; flex-direction: column; gap: 14px; }
+.about-list li{
+  border-left: 2px solid var(--line);
+  padding-left: 14px;
+  font-size: 0.95rem;
+  color: var(--ink-dim);
+}
+.about-list strong{ color: var(--ink); display:block; font-family: var(--font-display); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+
+/* ==========================================================
+   Skills
+   ========================================================== */
+.skills-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.skill-card{
+  background: var(--bp-800);
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  padding: 22px;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.skill-card:hover{ border-color: var(--amber-dim); transform: translateY(-3px); }
+.skill-tag{
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  color: var(--amber);
+  border: 1px solid var(--amber-dim);
+  border-radius: 3px;
+  padding: 2px 8px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.skill-card h3{ font-size: 1.05rem; margin-bottom: 8px; }
+.skill-card p{ color: var(--ink-dim); font-size: 0.9rem; margin: 0; }
+
+/* ==========================================================
+   Work
+   ========================================================== */
+.work-list{ display:flex; flex-direction: column; gap: 18px; }
+.work-sheet{
+  background: var(--bp-800);
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  padding: 28px;
+  transition: border-color .2s ease, background .2s ease;
+}
+.work-sheet:hover{ border-color: var(--amber-dim); background: var(--bp-700); }
+.sheet-top{
+  display: flex; justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  color: var(--ink-dim);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.work-sheet h3{ font-size: 1.25rem; margin-bottom: 10px; }
+.work-sheet p{ color: var(--ink-dim); margin-bottom: 18px; max-width: 640px; }
+.sheet-links{ display:flex; gap: 22px; }
+.sheet-link{
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--amber);
+  border-bottom: 1px solid transparent;
+}
+.sheet-link:hover{ border-bottom-color: var(--amber); }
+
+/* ==========================================================
+   Contact / Title block
+   ========================================================== */
+.title-block{
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 560px;
+}
+.title-block-row{
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  border-bottom: 1px solid var(--line-soft);
+}
+.title-block-row:last-child{ border-bottom: none; }
+.tb-label{
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-dim);
+  background: var(--bp-800);
+  padding: 14px 16px;
+  border-right: 1px solid var(--line-soft);
+}
+.tb-value{
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display:flex; align-items:center;
+}
+.tb-value a:hover{ color: var(--amber); }
+.tb-value.links{ gap: 18px; }
+
+/* ==========================================================
+   Footer
+   ========================================================== */
+.footer{
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 28px var(--pad) 50px;
+  color: var(--ink-dim);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 720px){
+  .nav-links{
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bp-800);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav-links.is-open{ display: flex; }
+  .nav-links a{ padding: 16px var(--pad); border-bottom: 1px solid var(--line-soft); }
+  .nav-toggle{ display:flex; }
+  .about-grid{ grid-template-columns: 1fr; }
+  .hero-specs{ grid-template-columns: 1fr; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- grid background layer -->
+<div class="blueprint-grid" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark">OA<span>.</span>01</a>
+    <nav class="nav-links">
+      <a href="#about">01 — About</a>
+      <a href="#skills">02 — Stack</a>
+      <a href="#work">03 — Work</a>
+      <a href="#contact">04 — Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="dim-line dim-top" aria-hidden="true"><span>0</span><span>scroll</span><span>100</span></div>
+
+  <p class="eyebrow">// drawing no. 2026‑014 — frontend build</p>
+
+  <h1 class="hero-title">
+    Omar Abdelbakey
+    <span class="hero-title-sub">builds interfaces that hold up under load.</span>
+  </h1>
+
+  <p class="hero-desc">
+    Frontend developer focused on fast, accessible, and well‑structured web apps.
+    I turn designs into clean, maintainable code — React on the surface,
+    solid fundamentals underneath.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#work" class="btn btn-primary">View the work →</a>
+    <a href="#contact" class="btn btn-ghost">Get in touch</a>
+  </div>
+
+  <div class="hero-specs">
+    <div><span class="spec-label">based in</span><span class="spec-value">Cairo, EG</span></div>
+    <div><span class="spec-label">status</span><span class="spec-value">open to work</span></div>
+    <div><span class="spec-label">scale</span><span class="spec-value">1 : 1 reliable</span></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2>About</h2>
+  </div>
+  <div class="about-grid">
+    <p class="about-text">
+      I'm a frontend developer with a habit of treating every page like a small
+      piece of engineering: measured, labeled, and built to spec. I care about
+      the details that don't show up in a screenshot — load time, keyboard
+      navigation, the moment a button is pressed.
+    </p>
+    <ul class="about-list">
+      <li><strong>Focus</strong> — React, accessible UI, performance</li>
+      <li><strong>Experience</strong> — 3+ years building production apps</li>
+      <li><strong>Currently</strong> — open to freelance &amp; full‑time roles</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section" id="skills">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h2>Stack</h2>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <span class="skill-tag">core</span>
+      <h3>HTML / CSS / JS</h3>
+      <p>Semantic markup, modern CSS (grid, custom properties), and clean vanilla JS.</p>
+    </div>
+    <div class="skill-card">
+      <span class="skill-tag">framework</span>
+      <h3>React</h3>
+      <p>Component architecture, hooks, state management, and reusable UI systems.</p>
+    </div>
+    <div class="skill-card">
+      <span class="skill-tag">tooling</span>
+      <h3>Git &amp; Build Tools</h3>
+      <p>Version control, Vite/Webpack, npm workflows, CI basics.</p>
+    </div>
+    <div class="skill-card">
+      <span class="skill-tag">craft</span>
+      <h3>Responsive &amp; A11y</h3>
+      <p>Mobile‑first layouts, keyboard focus states, screen‑reader‑friendly markup.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="section" id="work">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h2>Selected Work</h2>
+  </div>
+
+  <div class="work-list">
+
+    <article class="work-sheet">
+      <div class="sheet-top">
+        <span class="sheet-id">SHEET 01 / 03</span>
+        <span class="sheet-scale">react · stripe api</span>
+      </div>
+      <h3>Storefront Dashboard</h3>
+      <p>An order‑management dashboard for a small e‑commerce client — live inventory,
+      checkout analytics, and a component library built from scratch.</p>
+      <div class="sheet-links">
+        <a href="#" class="sheet-link">Live demo ↗</a>
+        <a href="#" class="sheet-link">Source ↗</a>
+      </div>
+    </article>
+
+    <article class="work-sheet">
+      <div class="sheet-top">
+        <span class="sheet-id">SHEET 02 / 03</span>
+        <span class="sheet-scale">next.js · sanity cms</span>
+      </div>
+      <h3>Studio Portfolio Site</h3>
+      <p>A content‑managed marketing site for a design studio, built for sub‑second
+      page loads and easy editing without touching code.</p>
+      <div class="sheet-links">
+        <a href="#" class="sheet-link">Live demo ↗</a>
+        <a href="#" class="sheet-link">Source ↗</a>
+      </div>
+    </article>
+
+    <article class="work-sheet">
+      <div class="sheet-top">
+        <span class="sheet-id">SHEET 03 / 03</span>
+        <span class="sheet-scale">vanilla js · pwa</span>
+      </div>
+      <h3>Offline Habit Tracker</h3>
+      <p>A lightweight progressive web app that works fully offline, with local
+      storage sync and a custom chart system for streak tracking.</p>
+      <div class="sheet-links">
+        <a href="#" class="sheet-link">Live demo ↗</a>
+        <a href="#" class="sheet-link">Source ↗</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact-section" id="contact">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <h2>Contact</h2>
+  </div>
+
+  <div class="title-block">
+    <div class="title-block-row">
+      <span class="tb-label">Name</span>
+      <span class="tb-value">Omar Abdelbakey</span>
+    </div>
+    <div class="title-block-row">
+      <span class="tb-label">role</span>
+      <span class="tb-value">Frontend Developer</span>
+    </div>
+    <div class="title-block-row">
+      <span class="tb-label">email</span>
+      <span class="tb-value"><a href="mailto:hello@example.com">omarabelbakey780@gamil.com</a></span>
+    </div>
+    <div class="title-block-row">
+      <span class="tb-label">socials</span>
+      <span class="tb-value links">
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </span>
+    </div>
+    <div class="title-block-row">
+      <span class="tb-label">rev.</span>
+      <span class="tb-value" id="revYear">2026</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Built with HTML, CSS &amp; a steady hand. <span id="footerYear">2026</span>.</p>
+</footer>
+
+<script>
+// Update copyright / revision years automatically
+const year = new Date().getFullYear();
+const footerYear = document.getElementById('footerYear');
+const revYear = document.getElementById('revYear');
+if (footerYear) footerYear.textContent = year;
+if (revYear) revYear.textContent = year;
+
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.querySelector('.nav-links');
+
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  // Close menu after clicking a link (mobile)
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+</script>
+</body>
+</html>
